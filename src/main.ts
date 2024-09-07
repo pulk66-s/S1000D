@@ -1,12 +1,13 @@
 import { File } from "./files/File";
-import { XML } from "./xml/Xml";
+import { XML } from "./xml/XML";
+import { DefaultXMLParser } from "./xml/parser/DefaultParser";
 
 export function main() {
     const file = new File("tests/files/empty.xml");
     file.read();
-    const xmlContent = new XML(file.getContent());
+    const xml: XML[] = new DefaultXMLParser().parse(file.getContent());
 
-    console.log("XML " + JSON.stringify(xmlContent.getContent()));
+    console.log(JSON.stringify(xml))
 }
 
 main();
